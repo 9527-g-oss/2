@@ -126,7 +126,15 @@ document.addEventListener("mousemove", function(event) {
 
     stars.style.transform = `translate(${x}px, ${y}px)`;
 });
-    function showSecret() {
+    function sparkle() {
+    const stars = document.getElementById("stars");
+    stars.style.filter = "brightness(2)";
+    setTimeout(function() {
+        stars.style.filter = "brightness(1)";
+    }, 800);
+}  
+  function showSecret() {
+    sparkle();
     alert("月亮听见你的呼唤了！");
     document.getElementById("secret").style.display = "block";
 }
