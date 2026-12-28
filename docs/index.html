@@ -27,19 +27,31 @@
         color: #d8c7ff;
         font-size: 20px;
     }
-        #stars {
+        #stars {#stars {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 0;
+
     background-image:
-        radial-gradient(2px 2px at 20% 30%, white, transparent),
-        radial-gradient(2px 2px at 70% 20%, #d8c7ff, transparent),
-        radial-gradient(2px 2px at 40% 80%, white, transparent),
-        radial-gradient(3px 3px at 85% 65%, #c9a7ff, transparent),
-        radial-gradient(2px 2px at 15% 75%, white, transparent);
-    background-size: 250px 250px;
-    animation: twinkle 4s ease-in-out infinite alternate;
+        radial-gradient(2px 2px at 10% 20%, white, transparent),
+        radial-gradient(2px 2px at 30% 70%, #e8d9ff, transparent),
+        radial-gradient(3px 3px at 60% 30%, white, transparent),
+        radial-gradient(2px 2px at 80% 80%, #d8c7ff, transparent),
+        radial-gradient(2px 2px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 20% 90%, white, transparent),
+        radial-gradient(1px 1px at 90% 15%, #d8c7ff, transparent);
+
+    background-size:
+        180px 180px,
+        230px 230px,
+        270px 270px,
+        200px 200px,
+        310px 310px,
+        140px 140px,
+        160px 160px;
+
+    animation: twinkle 5s ease-in-out infinite alternate;
 }
 
 @keyframes twinkle {
