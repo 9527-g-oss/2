@@ -104,9 +104,10 @@ body > p {
 </head>
 <body>
     <div id="stars"></div>
-    <div class="moon"></div>
+    <div class="moon" onclick="showSecret()"></div>
     <h1>观</h1>
     <p>你好</p>
+    <p id="secret" style="display: none;">你发现了藏在月光里的秘密。✨</p>
 
     <h2>关于我</h2>
     <p>你好！我正在学习 GitHub 和网页制作。</p>
@@ -125,6 +126,9 @@ document.addEventListener("mousemove", function(event) {
 
     stars.style.transform = `translate(${x}px, ${y}px)`;
 });
+      function showSecret() {
+    document.getElementById("secret").style.display = "block";
+}
 </script>  
 </body>
 </html>
