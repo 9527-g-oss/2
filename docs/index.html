@@ -98,7 +98,10 @@ body > p {
             0 0 50px #e8e3ff,
             0 0 90px rgba(220, 214, 255, 0.8);
     }
-} 
+}
+        #stars {
+    transition: transform 0.3s ease-out;
+}
 </style>
 </head>
 <body>
@@ -115,5 +118,15 @@ body > p {
 
     <h2>我的作品</h2>
     <p>这里将来会展示我完成的作品。</p>
+  <script>
+document.addEventListener("mousemove", function(event) {
+    const stars = document.getElementById("stars");
+
+    const x = (event.clientX / window.innerWidth - 0.5) * 20;
+    const y = (event.clientY / window.innerHeight - 0.5) * 20;
+
+    stars.style.transform = `translate(${x}px, ${y}px)`;
+});
+</script>  
 </body>
 </html>
