@@ -68,11 +68,42 @@
 body > p {
     position: relative;
     z-index: 1;
-}   
+}
+               .moon {
+    position: fixed;
+    top: 90px;
+    right: 12%;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #f5f3ff;
+    box-shadow:
+        0 0 15px #ffffff,
+        0 0 35px #dcd6ff,
+        0 0 70px rgba(220, 214, 255, 0.5);
+    animation: moonGlow 4s ease-in-out infinite alternate;
+    z-index: 1;
+}
+
+@keyframes moonGlow {
+    from {
+        box-shadow:
+            0 0 15px #ffffff,
+            0 0 35px #dcd6ff,
+            0 0 70px rgba(220, 214, 255, 0.4);
+    }
+    to {
+        box-shadow:
+            0 0 25px #ffffff,
+            0 0 50px #e8e3ff,
+            0 0 90px rgba(220, 214, 255, 0.8);
+    }
+} 
 </style>
 </head>
 <body>
     <div id="stars"></div>
+    <div class="moon"></div>
     <h1>观</h1>
     <p>你好</p>
 
