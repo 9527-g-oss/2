@@ -62,14 +62,17 @@
         opacity: 1;
     }
 }
-       .falling-petal {
+      .falling-petal {
     position: fixed;
     top: -40px;
-    color: #ffb7d5;
+    width: 13px;
+    height: 20px;
+    background: linear-gradient(135deg, #ffd5e5, #f28bb5);
+    border-radius: 80% 10% 80% 10%;
+    box-shadow: 0 0 6px rgba(255, 160, 195, 0.5);
     pointer-events: none;
     z-index: 5;
     animation: petalFall linear forwards;
-    text-shadow: 0 0 8px #ff8fbd;
 }
 
 @keyframes petalFall {
@@ -81,10 +84,10 @@
         opacity: 1;
     }
     50% {
-        transform: translate(60px, 50vh) rotate(180deg);
+        transform: translate(70px, 50vh) rotate(180deg);
     }
     100% {
-        transform: translate(-40px, 110vh) rotate(360deg);
+        transform: translate(-50px, 110vh) rotate(420deg);
         opacity: 0;
     }
 }
@@ -141,16 +144,11 @@
   <script>
       setInterval(function() {
     const star = document.createElement("div");
-    star.className = "floating-star";
-    star.innerHTML = "✦";
-    star.style.left = Math.random() * 100 + "vw";
-    star.style.fontSize = (Math.random() * 20 + 18) + "px";
-    document.body.appendChild(star);
-
+    
    setInterval(function() {
     const petal = document.createElement("div");
     petal.className = "falling-petal";
-    petal.innerHTML = "🌸";
+    petal.innerHTML = "";
     petal.style.left = Math.random() * 100 + "vw";
     petal.style.fontSize = (Math.random() * 12 + 14) + "px";
     petal.style.animationDuration = (Math.random() * 5 + 6) + "s";
