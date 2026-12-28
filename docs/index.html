@@ -62,25 +62,29 @@
         opacity: 1;
     }
 }
-        .floating-star {
+       .falling-petal {
     position: fixed;
-    bottom: -20px;
-    color: white;
+    top: -40px;
+    color: #ffb7d5;
     pointer-events: none;
-    z-index: 2;
-    animation: floatUp 8s linear forwards;
+    z-index: 5;
+    animation: petalFall linear forwards;
+    text-shadow: 0 0 8px #ff8fbd;
 }
 
-@keyframes floatUp {
-    from {
-        transform: translateY(0) scale(0.7);
+@keyframes petalFall {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
         opacity: 0;
     }
     15% {
         opacity: 1;
     }
-    to {
-        transform: translateY(-110vh) scale(1.8);
+    50% {
+        transform: translate(60px, 50vh) rotate(180deg);
+    }
+    100% {
+        transform: translate(-40px, 110vh) rotate(360deg);
         opacity: 0;
     }
 }
@@ -143,25 +147,20 @@
     star.style.fontSize = (Math.random() * 20 + 18) + "px";
     document.body.appendChild(star);
 
-    setTimeout(function() {
-        star.remove();
-    }, 8000);
-}, 500);
-document.addEventListener("mousemove", function(event) {
-    const stars = document.getElementById("stars");
+   setInterval(function() {
+    const petal = document.createElement("div");
+    petal.className = "falling-petal";
+    petal.innerHTML = "🌸";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (Math.random() * 12 + 14) + "px";
+    petal.style.animationDuration = (Math.random() * 5 + 6) + "s";
 
-    const x = (event.clientX / window.innerWidth - 0.5) * 150;
-    const y = (event.clientY / window.innerHeight - 0.5) * 150;
+    document.body.appendChild(petal);
 
-    stars.style.transform = `translate(${x}px, ${y}px)`;
-});
-    function sparkle() {
-    const stars = document.getElementById("stars");
-    stars.style.filter = "brightness(2)";
     setTimeout(function() {
-        stars.style.filter = "brightness(1)";
-    }, 800);
-}  
+        petal.remove();
+    }, 11000);
+}, 700);
   function showSecret() {
     sparkle();
     alert("月亮听见你的呼唤了！");
