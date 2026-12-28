@@ -120,8 +120,8 @@ body > p {
 document.addEventListener("mousemove", function(event) {
     const stars = document.getElementById("stars");
 
-    const x = (event.clientX / window.innerWidth - 0.5) * 20;
-    const y = (event.clientY / window.innerHeight - 0.5) * 20;
+    const x = (event.clientX / window.innerWidth - 0.5) * 150;
+    const y = (event.clientY / window.innerHeight - 0.5) * 150;
 
     stars.style.transform = `translate(${x}px, ${y}px)`;
 });
