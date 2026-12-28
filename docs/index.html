@@ -73,21 +73,16 @@
 
 @keyframes floatUp {
     from {
-        transform: translateY(0);
+        transform: translateY(0) scale(0.7);
         opacity: 0;
     }
-    20% {
+    15% {
         opacity: 1;
     }
     to {
-        transform: translateY(-110vh);
+        transform: translateY(-110vh) scale(1.8);
         opacity: 0;
     }
-}
-     body > h1,
-body > p {
-    position: relative;
-    z-index: 1;
 }
                .moon {cursor: pointer;
     position: fixed;
@@ -145,7 +140,7 @@ body > p {
     star.className = "floating-star";
     star.innerHTML = "✦";
     star.style.left = Math.random() * 100 + "vw";
-    star.style.fontSize = (Math.random() * 12 + 10) + "px";
+    star.style.fontSize = (Math.random() * 20 + 18) + "px";
     document.body.appendChild(star);
 
     setTimeout(function() {
