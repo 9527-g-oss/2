@@ -259,29 +259,101 @@ body {
 }
 
 @media (max-width: 600px) {
+    body {
+        min-height: 100svh;
+    }
+
     .tree {
-        width: 105vw;
-        height: 73vh;
-        left: -16%;
+        width: 118vw;
+        height: 67svh;
+        left: -21%;
+        bottom: -1%;
+        object-fit: contain;
+        object-position: left bottom;
     }
 
     .moon {
-        top: 13%;
-        right: 12%;
+        width: clamp(66px, 18vw, 92px);
+        top: 9%;
+        right: 10%;
     }
 
     .moon-button {
-        top: 13%;
-        right: 12%;
+        width: clamp(66px, 18vw, 92px);
+        top: 9%;
+        right: 10%;
     }
 
     .intro {
-        right: 7%;
-        bottom: 13%;
+        right: 5%;
+        bottom: 11%;
+        letter-spacing: 8px;
     }
 
     .intro h1 {
-        font-size: 34px;
+        font-size: clamp(30px, 8vw, 36px);
+    }
+
+    .intro p {
+        font-size: 11px;
+        margin-right: 12px;
+        letter-spacing: 3px;
+    }
+
+    .signature {
+        bottom: 12px;
+        font-size: 9px;
+        letter-spacing: 3px;
+        white-space: nowrap;
+    }
+
+    .falling-petal {
+        width: 9px;
+        height: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .tree {
+        width: 124vw;
+        height: 62svh;
+        left: -25%;
+    }
+
+    .intro {
+        right: 3%;
+        bottom: 9%;
+    }
+
+    .intro h1 {
+        font-size: 29px;
+    }
+
+    .intro p {
+        font-size: 10px;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .tree {
+        height: 82vh;
+        width: auto;
+        max-width: 72vw;
+    }
+
+    .moon,
+    .moon-button {
+        top: 7%;
+        width: 68px;
+    }
+
+    .intro {
+        bottom: 7%;
+        right: 8%;
+    }
+
+    .signature {
+        bottom: 8px;
     }
 }
 
