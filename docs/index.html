@@ -141,6 +141,42 @@ body {
     color: #b9b5aa;
 }
 
+/* 一日一诗：留在月色中的每日小笺 */
+.daily-poem {
+    position: fixed;
+    top: 39%;
+    left: 8%;
+    width: min(250px, 34vw);
+    z-index: 2;
+    color: rgba(225,222,211,.78);
+    text-align: left;
+    pointer-events: none;
+    text-shadow: 0 1px 12px rgba(8,18,27,.35);
+    animation: poemFade 1.2s ease both;
+}
+.daily-poem .poem-label {
+    margin-bottom: 12px;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: rgba(225,190,174,.72);
+}
+.daily-poem .poem-lines {
+    font-size: 14px;
+    line-height: 2.1;
+    letter-spacing: 3px;
+    white-space: pre-line;
+}
+.daily-poem .poem-source {
+    margin-top: 8px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(205,204,194,.52);
+}
+@keyframes poemFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 /* 月亮按钮 */
 .moon-button {
     position: fixed;
@@ -284,6 +320,29 @@ body {
         right: 10%;
     }
 
+    .daily-poem {
+        top: 34%;
+        left: 7%;
+        width: 48vw;
+    }
+
+    .daily-poem .poem-label {
+        margin-bottom: 7px;
+        font-size: 9px;
+        letter-spacing: 4px;
+    }
+
+    .daily-poem .poem-lines {
+        font-size: 12px;
+        line-height: 1.9;
+        letter-spacing: 2px;
+    }
+
+    .daily-poem .poem-source {
+        margin-top: 5px;
+        font-size: 9px;
+    }
+
     .intro {
         right: 5%;
         bottom: 17%;
@@ -396,6 +455,13 @@ body {
         onclick="showSecret()">
 </button>
 
+<!-- 今日一诗 -->
+<section class="daily-poem" id="dailyPoem" aria-live="polite">
+    <div class="poem-label">— 今日一诗 —</div>
+    <div class="poem-lines" id="poemLines"></div>
+    <div class="poem-source" id="poemSource"></div>
+</section>
+
 <!-- 左侧水墨桃树素材 -->
 <img class="tree" src="peach-tree.webp" alt="粉色桃花盛开的水墨老桃树">
 
@@ -415,6 +481,31 @@ body {
 </div>
 
 <script>
+// 一日一诗：按本地日期选择，当天打开始终显示同一首
+const dailyPoems = [
+    { lines: "月落花犹在，\n风轻梦未醒。", source: "原创 · 月下小笺" },
+    { lines: "一庭春色静，\n半树晚风柔。", source: "原创 · 月下小笺" },
+    { lines: "山远含清影，\n花深见月明。", source: "原创 · 月下小笺" },
+    { lines: "不问花开几度，\n只听风过枝头。", source: "原创 · 月下小笺" },
+    { lines: "星河落在檐前，\n清欢藏于心间。", source: "原创 · 月下小笺" },
+    { lines: "花有重开日，\n心存自在时。", source: "原创 · 月下小笺" },
+    { lines: "夜色温柔如水，\n愿你从容如月。", source: "原创 · 月下小笺" },
+    { lines: "风来疏竹影，\n月照小窗明。", source: "集句意境 · 古典诗意" },
+    { lines: "云深山有色，\n月静水无声。", source: "原创 · 月下小笺" },
+    { lines: "把寻常日子，\n过成心上的清欢。", source: "原创 · 月下小笺" }
+];
+
+function showDailyPoem() {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const dayOfYear = Math.floor((now - start) / 86400000);
+    const index = (dayOfYear + now.getFullYear()) % dailyPoems.length;
+    const poem = dailyPoems[index];
+    document.getElementById("poemLines").textContent = poem.lines;
+    document.getElementById("poemSource").textContent = poem.source;
+}
+showDailyPoem();
+
 // 桃花瓣自动飘落
 const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
