@@ -68,9 +68,10 @@ body {
     bottom: 0;
     width: min(76vw, 850px);
     height: 88vh;
+    object-fit: contain;
+    object-position: left bottom;
     z-index: 3;
     pointer-events: none;
-    overflow: visible;
 }
 
 .branch {
@@ -321,97 +322,8 @@ body {
         onclick="showSecret()">
 </button>
 
-<!-- 左侧桃花树 -->
-
-
-<svg class="tree" viewBox="0 0 750 800" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <g id="peach-flower">
-      <ellipse class="flower-petal" cx="0" cy="-9" rx="5.5" ry="9"/>
-      <ellipse class="flower-petal" cx="8.5" cy="-2.5" rx="5.5" ry="9" transform="rotate(72 8.5 -2.5)"/>
-      <ellipse class="flower-petal" cx="5.5" cy="7.5" rx="5.5" ry="9" transform="rotate(144 5.5 7.5)"/>
-      <ellipse class="flower-petal" cx="-5.5" cy="7.5" rx="5.5" ry="9" transform="rotate(216 -5.5 7.5)"/>
-      <ellipse class="flower-petal" cx="-8.5" cy="-2.5" rx="5.5" ry="9" transform="rotate(288 -8.5 -2.5)"/>
-      <circle class="flower-center" cx="0" cy="0" r="2.5"/>
-    </g>
-  </defs>
-
- 
-<!-- 主树干：曲线自然衔接，枝干有苍劲的走势 -->
-<g fill="none" stroke-linecap="round" stroke-linejoin="round">
-
-  <!-- 主干 -->
-  <path d="M-25 820
-           C35 760 65 704 94 648
-           C125 588 145 526 180 470
-           C204 432 232 407 260 382"
-        stroke="#756657" stroke-width="19"/>
-
-  <!-- 主干的柔和明暗 -->
-  <path d="M-20 814
-           C39 754 72 699 100 644
-           C130 583 151 524 185 470"
-        stroke="#a0907e" stroke-width="4" opacity=".45"/>
-
-  <!-- 左侧回旋枝 -->
-  <path d="M105 632
-           C70 603 49 561 40 516
-           C32 476 12 446 -20 420"
-        stroke="#796a5c" stroke-width="9"/>
-
-  <path d="M180 470
-           C151 441 137 404 139 369
-           C142 327 121 290 93 262
-           C72 241 66 207 75 177"
-        stroke="#806f60" stroke-width="7"/>
-
-  <!-- 向上舒展的左枝 -->
-  <path d="M180 470
-           C218 437 246 394 263 346
-           C280 298 280 255 269 220
-           C262 194 267 166 285 140"
-        stroke="#756657" stroke-width="9"/>
-
-  <!-- 中间向上生长的枝干 -->
-  <path d="M155 520
-           C207 493 241 457 273 416
-           C305 374 326 328 330 283
-           C333 244 350 210 385 181"
-        stroke="#796a5c" stroke-width="9"/>
-
-  <!-- 向右延伸的主枝 -->
-  <path d="M260 382
-           C303 379 338 351 371 321
-           C405 290 439 271 472 267
-           C499 264 518 248 531 220"
-        stroke="#806f60" stroke-width="7"/>
-
-  <!-- 右侧舒展的弯枝 -->
-  <path d="M180 470
-           C237 456 277 429 313 399
-           C355 364 395 349 437 354
-           C472 357 500 345 523 320"
-        stroke="#776858" stroke-width="6"/>
-
-  <!-- 细枝 -->
-  <g stroke="#897a69" stroke-width="2.4">
-    <path d="M75 177 C59 151 59 126 69 102"/>
-    <path d="M93 262 C119 234 126 207 116 181"/>
-    <path d="M139 369 C113 344 103 317 109 291"/>
-    <path d="M285 140 C302 116 305 91 296 68"/>
-    <path d="M269 220 C244 193 238 167 248 142"/>
-    <path d="M330 283 C307 252 309 224 326 198"/>
-    <path d="M385 181 C407 158 415 132 407 108"/>
-    <path d="M472 267 C489 241 493 216 486 191"/>
-    <path d="M531 220 C552 196 559 171 551 147"/>
-    <path d="M523 320 C549 299 563 275 561 251"/>
-    <path d="M437 354 C454 333 459 310 451 290"/>
-    <path d="M313 399 C295 373 294 350 306 327"/>
-    <path d="M273 416 C253 391 250 366 260 345"/>
-    <path d="M105 632 C134 608 145 581 141 554"/>
-  </g>
-</g>
-</svg>
+<!-- 左侧水墨桃树素材 -->
+<img class="tree" src="peach-tree.webp" alt="粉色桃花盛开的水墨老桃树">
 
 <!-- 文字 -->
 <div class="intro">
