@@ -1,169 +1,477 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>观 · 我的星空</title>
-    <style>
-    body {
-        margin: 0;
-        min-height: 100vh;
-        background: linear-gradient(135deg, #080b2a, #251044, #090d2e);
-        color: #f5eaff;
-        font-family: "Microsoft YaHei", sans-serif;
-        text-align: center;
-        padding-top: 100px;
-        box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>观 · 月下桃花</title>
 
-    h1 {
-        font-size: 64px;
-        letter-spacing: 15px;
-        color: #ffffff;
-        text-shadow: 0 0 15px #b58cff, 0 0 35px #8050ff;
-    }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    p {
-        color: #d8c7ff;
-        font-size: 20px;
-    }
-        #stars {
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+    background:
+        radial-gradient(ellipse at 78% 23%,
+            rgba(244,231,215,.9), transparent 32%),
+        radial-gradient(ellipse at 15% 80%,
+            rgba(195,197,187,.35), transparent 40%),
+        linear-gradient(150deg,
+            #e8e5dc, #d9dedb 48%, #c9d0cd);
+    color: #525a57;
+    font-family: "Noto Serif SC", "Songti SC",
+                 "STSong", serif;
+}
+
+/* 水墨远山 */
+.mountains {
     position: fixed;
     inset: 0;
-    pointer-events: none;
+    width: 100%;
+    height: 100%;
     z-index: 0;
-
-    background-image:
-        radial-gradient(2px 2px at 10% 20%, white, transparent),
-        radial-gradient(2px 2px at 30% 70%, #e8d9ff, transparent),
-        radial-gradient(3px 3px at 60% 30%, white, transparent),
-        radial-gradient(2px 2px at 80% 80%, #d8c7ff, transparent),
-        radial-gradient(2px 2px at 50% 50%, white, transparent),
-        radial-gradient(1px 1px at 20% 90%, white, transparent),
-        radial-gradient(1px 1px at 90% 15%, #d8c7ff, transparent);
-
-    background-size:
-        180px 180px,
-        230px 230px,
-        270px 270px,
-        200px 200px,
-        310px 310px,
-        140px 140px,
-        160px 160px;
-
-    animation: twinkle 5s ease-in-out infinite alternate;
-}
-
-@keyframes twinkle {
-    from {
-        opacity: 0.35;
-    }
-    to {
-        opacity: 1;
-    }
-}
-      .falling-petal {
-    position: fixed;
-    top: -40px;
-    width: 13px;
-    height: 20px;
-    background: linear-gradient(135deg, #ffd5e5, #f28bb5);
-    border-radius: 80% 10% 80% 10%;
-    box-shadow: 0 0 6px rgba(255, 160, 195, 0.5);
     pointer-events: none;
+}
+
+/* 远处月亮 */
+.moon {
+    position: fixed;
+    top: 12%;
+    right: 16%;
+    width: clamp(75px, 12vw, 145px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%,
+        #fffdf0, #eee9d7 65%, #d9d4c5);
+    box-shadow:
+        0 0 35px rgba(255,250,225,.55),
+        0 0 90px rgba(255,250,225,.25);
+    z-index: 1;
+    animation: moonGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes moonGlow {
+    from { box-shadow: 0 0 30px rgba(255,250,225,.4); }
+    to { box-shadow: 0 0 65px rgba(255,250,225,.8); }
+}
+
+/* 桃树枝 */
+.tree {
+    position: fixed;
+    left: -2%;
+    bottom: 0;
+    width: min(76vw, 850px);
+    height: 88vh;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.branch {
+    fill: none;
+    stroke: #625d54;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.thin-branch {
+    fill: none;
+    stroke: #71685d;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+/* 桃花 */
+.blossom {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: flowerSway 5s ease-in-out infinite alternate;
+}
+
+.blossom:nth-of-type(even) {
+    animation-delay: -2s;
+}
+
+@keyframes flowerSway {
+    from { transform: rotate(-3deg); }
+    to { transform: rotate(3deg); }
+}
+
+.flower-petal {
+    fill: #e9b9b7;
+    stroke: rgba(255,255,255,.55);
+    stroke-width: 1;
+}
+
+.flower-center {
+    fill: #c78c83;
+}
+
+/* 标题 */
+.intro {
+    position: fixed;
+    right: 12%;
+    bottom: 18%;
+    z-index: 4;
+    text-align: center;
+    writing-mode: vertical-rl;
+    letter-spacing: 12px;
+}
+
+.intro h1 {
+    font-size: clamp(34px, 5vw, 58px);
+    font-weight: 400;
+    color: #66665d;
+}
+
+.intro p {
+    font-size: 13px;
+    margin-right: 20px;
+    letter-spacing: 5px;
+    color: #88877e;
+}
+
+/* 月亮按钮 */
+.moon-button {
+    position: fixed;
+    top: 12%;
+    right: 16%;
+    width: clamp(75px, 12vw, 145px);
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
     z-index: 5;
+}
+
+.moon-button:focus-visible {
+    outline: 2px solid #b98e88;
+    outline-offset: 6px;
+}
+
+/* 隐藏文字 */
+.secret {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(85%, 360px);
+    padding: 38px 28px;
+    text-align: center;
+    line-height: 2.2;
+    letter-spacing: 3px;
+    color: #65655d;
+    background: rgba(247,244,234,.94);
+    border: 1px solid rgba(170,160,140,.5);
+    box-shadow: 0 10px 50px rgba(70,70,60,.15);
+    backdrop-filter: blur(12px);
+}
+
+.secret.show {
+    display: block;
+    animation: appear .8s ease;
+}
+
+.secret button {
+    display: block;
+    margin: 20px auto 0;
+    padding: 7px 22px;
+    background: transparent;
+    border: 1px solid #aaa294;
+    color: #777267;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+@keyframes appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* 独立桃花瓣 */
+.falling-petal {
+    position: fixed;
+    top: -30px;
+    width: 12px;
+    height: 19px;
+    border-radius: 85% 10% 80% 15%;
+    background: linear-gradient(
+        145deg, #f8d9d4, #e7aaa9 75%, #d99498
+    );
+    box-shadow: 0 1px 5px rgba(190,130,130,.15);
+    pointer-events: none;
+    z-index: 6;
     animation: petalFall linear forwards;
 }
 
 @keyframes petalFall {
     0% {
-        transform: translate(0, 0) rotate(0deg);
+        transform: translate(0, -20px) rotate(0deg);
         opacity: 0;
     }
-    15% {
-        opacity: 1;
-    }
+    15% { opacity: .9; }
     50% {
-        transform: translate(70px, 50vh) rotate(180deg);
+        transform: translate(65px, 50vh) rotate(190deg);
     }
     100% {
-        transform: translate(-50px, 110vh) rotate(420deg);
+        transform: translate(-45px, 110vh) rotate(420deg);
         opacity: 0;
     }
 }
-               .moon {cursor: pointer;
+
+/* 微弱星光 */
+.star {
     position: fixed;
-    top: 90px;
-    right: 12%;
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    background: #f5f3ff;
-    box-shadow:
-        0 0 15px #ffffff,
-        0 0 35px #dcd6ff,
-        0 0 70px rgba(220, 214, 255, 0.5);
-    animation: moonGlow 4s ease-in-out infinite alternate;
-    z-index: 10;
+    color: rgba(255,255,245,.75);
+    font-size: 10px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+    z-index: 1;
+    pointer-events: none;
 }
 
-@keyframes moonGlow {
-    from {
-        box-shadow:
-            0 0 15px #ffffff,
-            0 0 35px #dcd6ff,
-            0 0 70px rgba(220, 214, 255, 0.4);
+@keyframes twinkle {
+    from { opacity: .2; }
+    to { opacity: .8; }
+}
+
+.signature {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: rgba(91,95,88,.65);
+    z-index: 4;
+}
+
+@media (max-width: 600px) {
+    .tree {
+        width: 105vw;
+        height: 73vh;
+        left: -16%;
     }
-    to {
-        box-shadow:
-            0 0 25px #ffffff,
-            0 0 50px #e8e3ff,
-            0 0 90px rgba(220, 214, 255, 0.8);
+
+    .moon {
+        top: 13%;
+        right: 12%;
+    }
+
+    .moon-button {
+        top: 13%;
+        right: 12%;
+    }
+
+    .intro {
+        right: 7%;
+        bottom: 13%;
+    }
+
+    .intro h1 {
+        font-size: 34px;
     }
 }
-        #stars {
-    transition: transform 0.3s ease-out;
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
 }
 </style>
 </head>
+
 <body>
-    <div id="stars"></div>
-    <div class="moon" onclick="showSecret()"></div>
+
+<!-- 水墨远山 -->
+<svg class="mountains" viewBox="0 0 1200 800"
+     preserveAspectRatio="xMidYMid slice">
+    <path d="M0 470 Q180 300 350 440
+    Q510 260 720 430 Q900 300 1200 420
+    L1200 800 L0 800Z"
+    fill="#aeb8b0" opacity=".23"/>
+
+    <path d="M0 560 Q220 390 430 530
+    Q650 350 850 510 Q1040 380 1200 520
+    L1200 800 L0 800Z"
+    fill="#84958e" opacity=".18"/>
+
+    <path d="M0 650 Q250 490 500 630
+    Q780 450 1000 620 Q1110 550 1200 600
+    L1200 800 L0 800Z"
+    fill="#74877f" opacity=".16"/>
+</svg>
+
+<!-- 月亮 -->
+<div class="moon"></div>
+
+<button class="moon-button"
+        id="moonButton"
+        aria-label="点击月亮，开启隐藏文字"
+        onclick="showSecret()">
+</button>
+
+<!-- 左侧桃花树 -->
+<svg class="tree" viewBox="0 0 750 800"
+     preserveAspectRatio="xMinYMax meet">
+
+    <path class="branch"
+    d="M-50 790
+       Q90 690 130 570
+       Q190 455 280 420
+       Q380 380 470 300
+       Q550 220 720 190"/>
+
+    <path class="thin-branch"
+    d="M100 680 Q70 530 10 460
+       M125 585 Q230 530 270 430
+       M275 420 Q250 300 190 250
+       M320 390 Q410 330 420 230
+       M465 300 Q450 210 390 155
+       M535 255 Q620 265 680 300
+       M585 235 Q610 140 680 95
+       M210 500 Q330 510 380 590
+       M415 330 Q500 370 570 390"/>
+
+    <!-- 花簇一 -->
+    <g class="blossom" transform="translate(190 250)">
+        <ellipse class="flower-petal" cx="0" cy="-9" rx="7" ry="11"/>
+        <ellipse class="flower-petal" cx="9" cy="-2" rx="7" ry="11" transform="rotate(72 9 -2)"/>
+        <ellipse class="flower-petal" cx="5" cy="9" rx="7" ry="11" transform="rotate(144 5 9)"/>
+        <ellipse class="flower-petal" cx="-6" cy="8" rx="7" ry="11" transform="rotate(216 -6 8)"/>
+        <ellipse class="flower-petal" cx="-10" cy="-2" rx="7" ry="11" transform="rotate(288 -10 -2)"/>
+        <circle class="flower-center" r="3"/>
+    </g>
+
+    <!-- 花簇二 -->
+    <g class="blossom" transform="translate(420 230) scale(.85)">
+        <ellipse class="flower-petal" cx="0" cy="-9" rx="7" ry="11"/>
+        <ellipse class="flower-petal" cx="9" cy="-2" rx="7" ry="11"/>
+        <ellipse class="flower-petal" cx="5" cy="9" rx="7" ry="11"/>
+        <ellipse class="flower-petal" cx="-6" cy="8" rx="7" ry="11"/>
+        <ellipse class="flower-petal" cx="-10" cy="-2" rx="7" ry="11"/>
+        <circle class="flower-center" r="3"/>
+    </g>
+
+    <!-- 花簇三 -->
+    <g class="blossom" transform="translate(680 95) scale(.8)">
+        <ellipse class="flower-petal" cx="0" cy="-9" rx="7" ry="11"/>
+        <ellipse class="flower-petal" cx="9" cy="-2" rx="7" ry="11"/>
+        <ellipse class="flower-petal" cx="5" cy="9" rx="7" ry="11"/>
+        <ellipse class="flower-petal" cx="-6" cy="8" rx="7" ry="11"/>
+        <ellipse class="flower-petal" cx="-10" cy="-2" rx="7" ry="11"/>
+        <circle class="flower-center" r="3"/>
+    </g>
+
+    <!-- 花簇四 -->
+    <g class="blossom" transform="translate(270 430) scale(.75)">
+        <ellipse class="flower-petal" cx="0" cy="-9" rx="7" ry="11"/>
+        <ellipse class="flower-petal" cx="9" cy="-2" rx="7" ry="11"/>
+        <ellipse class="flower-petal" cx="5" cy="9" rx="7" ry="11"/>
+        <ellipse class="flower-petal" cx="-6" cy="8" rx="7" ry="11"/>
+        <ellipse class="flower-petal" cx="-10" cy="-2" rx="7" ry="11"/>
+        <circle class="flower-center" r="3"/>
+    </g>
+
+    <!-- 稀疏花苞 -->
+    <circle cx="130" cy="570" r="5" fill="#e5b9b3"/>
+    <circle cx="390" cy="155" r="5" fill="#e5b9b3"/>
+    <circle cx="570" cy="390" r="5" fill="#e5b9b3"/>
+    <circle cx="720" cy="190" r="4" fill="#e5b9b3"/>
+
+</svg>
+
+<!-- 文字 -->
+<div class="intro">
     <h1>观</h1>
-    <p>你好</p>
-    <p id="secret" style="display: none;">你发现了藏在月光里的秘密。✨</p>
+    <p>静观花落 · 静候月明</p>
+</div>
 
-    <h2>关于我</h2>
-    <p>你好！我正在学习 GitHub 和网页制作。</p>
+<div class="signature">一庭风月 · 半树桃花</div>
 
-    <h2>我的学习目标</h2>
-    <p>不断学习新知识，制作有趣又实用的作品。</p>
+<!-- 月亮隐藏彩蛋 -->
+<div class="secret" id="secret">
+    <div>花落无声，月色有痕。</div>
+    <div>愿你心有所期，岁岁安宁。</div>
+    <button onclick="closeSecret()">收起</button>
+</div>
 
-    <h2>我的作品</h2>
-    <p>这里将来会展示我完成的作品。</p>
-  <script>
-      setInterval(function() {
-    const star = document.createElement("div");
-    
-   setInterval(function() {
-    const petal = document.createElement("div");
-    petal.className = "falling-petal";
-    petal.innerHTML = "";
-    petal.style.left = Math.random() * 100 + "vw";
-    petal.style.fontSize = (Math.random() * 12 + 14) + "px";
-    petal.style.animationDuration = (Math.random() * 5 + 6) + "s";
+<script>
+// 桃花瓣自动飘落
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
 
-    document.body.appendChild(petal);
+if (!reducedMotion) {
+    setInterval(function() {
+        const petal = document.createElement("div");
 
-    setTimeout(function() {
-        petal.remove();
-    }, 11000);
-}, 700);
-  function showSecret() {
-    sparkle();
-    alert("月亮听见你的呼唤了！");
-    document.getElementById("secret").style.display = "block";
+        petal.className = "falling-petal";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration =
+            (Math.random() * 6 + 8) + "s";
+
+        const size = Math.random() * 6 + 8;
+        petal.style.width = size + "px";
+        petal.style.height = size * 1.5 + "px";
+
+        document.body.appendChild(petal);
+
+        setTimeout(function() {
+            petal.remove();
+        }, 15000);
+
+    }, 850);
 }
-</script>  
+
+// 月亮点击
+function showSecret() {
+    document.getElementById("secret").classList.add("show");
+}
+
+// 关闭隐藏文字
+function closeSecret() {
+    document.getElementById("secret").classList.remove("show");
+}
+
+// 轻微鼠标视差
+document.addEventListener("mousemove", function(event) {
+    if (reducedMotion) return;
+
+    const tree = document.querySelector(".tree");
+
+    const x = (event.clientX / window.innerWidth - 0.5) * 5;
+    const y = (event.clientY / window.innerHeight - 0.5) * 5;
+
+    tree.style.marginLeft = x + "px";
+    tree.style.marginBottom = y + "px";
+});
+
+// 点击弹窗以外关闭
+document.addEventListener("click", function(event) {
+    const secret = document.getElementById("secret");
+    const moonButton = document.getElementById("moonButton");
+
+    if (
+        secret.classList.contains("show") &&
+        !secret.contains(event.target) &&
+        !moonButton.contains(event.target)
+    ) {
+        closeSecret();
+    }
+});
+</script>
+
 </body>
 </html>
+
