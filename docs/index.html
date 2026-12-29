@@ -322,74 +322,114 @@ body {
 </button>
 
 <!-- 左侧桃花树 -->
-<svg class="tree" viewBox="0 0 750 800"
-     preserveAspectRatio="xMinYMax meet">
 
-    <path class="branch"
-    d="M-50 790
-       Q90 690 130 570
-       Q190 455 280 420
-       Q380 380 470 300
-       Q550 220 720 190"/>
-
-    <path class="thin-branch"
-    d="M100 680 Q70 530 10 460
-       M125 585 Q230 530 270 430
-       M275 420 Q250 300 190 250
-       M320 390 Q410 330 420 230
-       M465 300 Q450 210 390 155
-       M535 255 Q620 265 680 300
-       M585 235 Q610 140 680 95
-       M210 500 Q330 510 380 590
-       M415 330 Q500 370 570 390"/>
-
-    <!-- 花簇一 -->
-    <g class="blossom" transform="translate(190 250)">
-        <ellipse class="flower-petal" cx="0" cy="-9" rx="7" ry="11"/>
-        <ellipse class="flower-petal" cx="9" cy="-2" rx="7" ry="11" transform="rotate(72 9 -2)"/>
-        <ellipse class="flower-petal" cx="5" cy="9" rx="7" ry="11" transform="rotate(144 5 9)"/>
-        <ellipse class="flower-petal" cx="-6" cy="8" rx="7" ry="11" transform="rotate(216 -6 8)"/>
-        <ellipse class="flower-petal" cx="-10" cy="-2" rx="7" ry="11" transform="rotate(288 -10 -2)"/>
-        <circle class="flower-center" r="3"/>
+<svg class="tree" viewBox="0 0 750 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="peach-flower">
+      <ellipse class="flower-petal" cx="0" cy="-10" rx="6" ry="10"/>
+      <ellipse class="flower-petal" cx="9" cy="-3" rx="6" ry="10" transform="rotate(72 9 -3)"/>
+      <ellipse class="flower-petal" cx="6" cy="8" rx="6" ry="10" transform="rotate(144 6 8)"/>
+      <ellipse class="flower-petal" cx="-6" cy="8" rx="6" ry="10" transform="rotate(216 -6 8)"/>
+      <ellipse class="flower-petal" cx="-9" cy="-3" rx="6" ry="10" transform="rotate(288 -9 -3)"/>
+      <circle class="flower-center" cx="0" cy="0" r="3"/>
     </g>
+  </defs>
 
-    <!-- 花簇二 -->
-    <g class="blossom" transform="translate(420 230) scale(.85)">
-        <ellipse class="flower-petal" cx="0" cy="-9" rx="7" ry="11"/>
-        <ellipse class="flower-petal" cx="9" cy="-2" rx="7" ry="11"/>
-        <ellipse class="flower-petal" cx="5" cy="9" rx="7" ry="11"/>
-        <ellipse class="flower-petal" cx="-6" cy="8" rx="7" ry="11"/>
-        <ellipse class="flower-petal" cx="-10" cy="-2" rx="7" ry="11"/>
-        <circle class="flower-center" r="3"/>
-    </g>
+  <!-- 主树干：从左下方舒展而起 -->
+  <g fill="none" stroke="#71685d" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-35 815 C30 750 42 687 82 630 C120 575 116 515 155 458"
+          stroke-width="19"/>
+    <path d="M55 815 C95 752 140 720 164 658 C188 600 210 567 260 520"
+          stroke-width="12"/>
+    <path d="M78 688 C25 645 8 595 -4 535 C-12 490 -35 458 -63 432"
+          stroke-width="9"/>
+    <path d="M105 620 C165 598 200 552 220 497 C240 445 285 418 326 386"
+          stroke-width="10"/>
+    <path d="M150 466 C112 422 90 380 100 335 C108 300 94 268 75 235"
+          stroke-width="7"/>
+    <path d="M157 456 C210 420 240 376 250 329 C260 285 302 255 350 230"
+          stroke-width="8"/>
+    <path d="M220 500 C274 478 310 440 335 393 C355 356 400 338 440 321"
+          stroke-width="7"/>
+    <path d="M258 520 C310 532 356 515 390 480 C422 447 463 442 505 443"
+          stroke-width="6"/>
+    <path d="M325 390 C365 365 380 320 376 279 C372 243 395 211 424 190"
+          stroke-width="5"/>
+    <path d="M350 230 C405 220 444 188 468 148"
+          stroke-width="5"/>
+    <path d="M440 321 C485 294 511 258 518 215"
+          stroke-width="4"/>
+    <path d="M505 443 C548 422 576 389 588 350"
+          stroke-width="4"/>
+    <path d="M100 335 C55 315 28 278 17 238"
+          stroke-width="4"/>
+    <path d="M250 329 C225 282 226 242 244 205"
+          stroke-width="4"/>
+    <path d="M390 480 C433 493 470 484 501 460"
+          stroke-width="3"/>
+  </g>
 
-    <!-- 花簇三 -->
-    <g class="blossom" transform="translate(680 95) scale(.8)">
-        <ellipse class="flower-petal" cx="0" cy="-9" rx="7" ry="11"/>
-        <ellipse class="flower-petal" cx="9" cy="-2" rx="7" ry="11"/>
-        <ellipse class="flower-petal" cx="5" cy="9" rx="7" ry="11"/>
-        <ellipse class="flower-petal" cx="-6" cy="8" rx="7" ry="11"/>
-        <ellipse class="flower-petal" cx="-10" cy="-2" rx="7" ry="11"/>
-        <circle class="flower-center" r="3"/>
-    </g>
+  <!-- 细枝：让树冠更自然舒展 -->
+  <g fill="none" stroke="#897b6c" stroke-width="2.5" stroke-linecap="round">
+    <path d="M75 235 C55 205 55 177 68 151"/>
+    <path d="M100 335 C132 300 143 268 135 235"/>
+    <path d="M17 238 C-5 210 -7 181 0 157"/>
+    <path d="M244 205 C268 175 272 146 263 119"/>
+    <path d="M350 230 C354 195 372 166 399 150"/>
+    <path d="M424 190 C455 174 476 148 480 119"/>
+    <path d="M518 215 C545 190 551 163 546 138"/>
+    <path d="M588 350 C614 322 624 292 620 264"/>
+    <path d="M505 443 C545 451 575 442 598 420"/>
+    <path d="M440 321 C468 298 483 270 480 242"/>
+    <path d="M335 393 C322 360 326 333 343 308"/>
+    <path d="M155 458 C126 432 116 402 120 374"/>
+  </g>
 
-    <!-- 花簇四 -->
-    <g class="blossom" transform="translate(270 430) scale(.75)">
-        <ellipse class="flower-petal" cx="0" cy="-9" rx="7" ry="11"/>
-        <ellipse class="flower-petal" cx="9" cy="-2" rx="7" ry="11"/>
-        <ellipse class="flower-petal" cx="5" cy="9" rx="7" ry="11"/>
-        <ellipse class="flower-petal" cx="-6" cy="8" rx="7" ry="11"/>
-        <ellipse class="flower-petal" cx="-10" cy="-2" rx="7" ry="11"/>
-        <circle class="flower-center" r="3"/>
-    </g>
+  <!-- 桃花：分布在枝头与枝梢 -->
+  <g class="blossom">
+    <use href="#peach-flower" transform="translate(68 151) scale(1.05)"/>
+    <use href="#peach-flower" transform="translate(42 171) scale(.8)"/>
+    <use href="#peach-flower" transform="translate(91 177) scale(.72)"/>
 
-    <!-- 稀疏花苞 -->
-    <circle cx="130" cy="570" r="5" fill="#e5b9b3"/>
-    <circle cx="390" cy="155" r="5" fill="#e5b9b3"/>
-    <circle cx="570" cy="390" r="5" fill="#e5b9b3"/>
-    <circle cx="720" cy="190" r="4" fill="#e5b9b3"/>
+    <use href="#peach-flower" transform="translate(135 235) scale(.95)"/>
+    <use href="#peach-flower" transform="translate(111 254) scale(.72)"/>
+    <use href="#peach-flower" transform="translate(155 250) scale(.8)"/>
 
+    <use href="#peach-flower" transform="translate(0 157) scale(.9)"/>
+    <use href="#peach-flower" transform="translate(263 119) scale(1.05)"/>
+    <use href="#peach-flower" transform="translate(240 139) scale(.75)"/>
+    <use href="#peach-flower" transform="translate(286 143) scale(.8)"/>
+
+    <use href="#peach-flower" transform="translate(399 150) scale(.95)"/>
+    <use href="#peach-flower" transform="translate(375 169) scale(.75)"/>
+    <use href="#peach-flower" transform="translate(424 170) scale(.8)"/>
+
+    <use href="#peach-flower" transform="translate(480 119) scale(1.05)"/>
+    <use href="#peach-flower" transform="translate(458 137) scale(.75)"/>
+    <use href="#peach-flower" transform="translate(503 145) scale(.8)"/>
+
+    <use href="#peach-flower" transform="translate(546 138) scale(.9)"/>
+    <use href="#peach-flower" transform="translate(527 158) scale(.7)"/>
+    <use href="#peach-flower" transform="translate(568 166) scale(.75)"/>
+
+    <use href="#peach-flower" transform="translate(620 264) scale(.95)"/>
+    <use href="#peach-flower" transform="translate(596 282) scale(.75)"/>
+
+    <use href="#peach-flower" transform="translate(598 420) scale(.9)"/>
+    <use href="#peach-flower" transform="translate(574 438) scale(.7)"/>
+
+    <use href="#peach-flower" transform="translate(480 242) scale(.9)"/>
+    <use href="#peach-flower" transform="translate(457 260) scale(.7)"/>
+    <use href="#peach-flower" transform="translate(343 308) scale(.85)"/>
+    <use href="#peach-flower" transform="translate(120 374) scale(.8)"/>
+
+    <use href="#peach-flower" transform="translate(190 552) scale(.8)"/>
+    <use href="#peach-flower" transform="translate(225 497) scale(.85)"/>
+    <use href="#peach-flower" transform="translate(326 386) scale(.75)"/>
+    <use href="#peach-flower" transform="translate(440 321) scale(.8)"/>
+  </g>
 </svg>
+
 
 <!-- 文字 -->
 <div class="intro">
