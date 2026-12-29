@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee8dc">
+<title>朝花夕拾 · 一座慢慢收藏时光的小院</title>
+<style>
+:root{--ink:#514b42;--muted:#8d8375;--paper:#f2ede3;--rose:#b77f78;--line:rgba(120,103,82,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong",serif;background:radial-gradient(ellipse at 78% 12%,rgba(255,255,255,.85),transparent 34%),radial-gradient(ellipse at 8% 75%,rgba(211,190,158,.22),transparent 40%),linear-gradient(145deg,#eee8dc,#e8dfd1 58%,#f4eee4);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:16px;border:1px solid rgba(143,124,98,.22);pointer-events:none;z-index:5}
+a{color:inherit;text-decoration:none}
+.topbar{max-width:1100px;margin:auto;padding:34px 34px 0;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.brand{font-size:13px;letter-spacing:4px;color:#827665}
+.back{font-size:12px;letter-spacing:2px;color:#887d6e;border-bottom:1px solid rgba(136,125,110,.45);padding-bottom:5px;transition:.25s}
+.back:hover{color:var(--rose);border-color:var(--rose)}
+.hero{max-width:1000px;margin:0 auto;padding:clamp(80px,13vh,145px) 28px 90px;text-align:center;position:relative}
+.eyebrow{font-size:11px;letter-spacing:7px;color:#a58b73;margin-bottom:25px}
+h1{font-size:clamp(48px,8vw,82px);font-weight:400;letter-spacing:15px;padding-left:15px;color:#5a5147}
+.subtitle{font-size:14px;letter-spacing:5px;color:#8d8171;margin-top:24px}
+.hero-note{max-width:470px;margin:38px auto 0;font-size:14px;line-height:2.4;letter-spacing:2px;color:#82796d}
+.sun-mark{width:74px;height:74px;border-radius:50%;margin:0 auto 35px;background:radial-gradient(circle at 35% 30%,#fffdf2,#e6d6b9 70%,#d3bd9d);box-shadow:0 0 55px rgba(212,183,137,.28);position:relative}
+.sun-mark:after{content:"";position:absolute;inset:-14px;border:1px solid rgba(185,155,119,.24);border-radius:50%}
+.rule{width:48px;height:1px;background:#bba58a;margin:34px auto}
+.section{max-width:1000px;margin:0 auto;padding:0 34px 110px}
+.section-head{text-align:center;margin-bottom:38px}
+.section-head small{font-size:10px;letter-spacing:5px;color:#a18c75}
+.section-head h2{font-weight:400;font-size:25px;letter-spacing:7px;margin-top:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{min-height:220px;padding:30px 22px 26px;background:rgba(255,252,246,.48);border:1px solid var(--line);text-align:center;position:relative;overflow:hidden;transition:transform .35s,background .35s}
+.card:hover{transform:translateY(-5px);background:rgba(255,252,246,.76)}
+.card:before{content:"";position:absolute;width:100px;height:100px;border:1px solid rgba(183,127,120,.15);border-radius:50%;top:-55px;right:-45px}
+.card .num{font-family:Georgia,serif;font-size:12px;color:#b18f7a;letter-spacing:2px}
+.card .symbol{font-size:25px;color:#b4877d;margin:20px 0 15px}
+.card h3{font-weight:400;font-size:18px;letter-spacing:4px}
+.card p{font-size:12px;line-height:2.1;letter-spacing:1px;color:#938879;margin-top:13px}
+.note{max-width:650px;margin:0 auto 90px;padding:28px 25px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:#8b8173;font-size:13px;line-height:2.3;letter-spacing:2px}
+footer{text-align:center;padding:0 20px 48px;color:#9a8e7e;font-size:11px;letter-spacing:4px}
+footer a{display:inline-block;margin-top:17px;color:#8d756c;border-bottom:1px solid rgba(141,117,108,.4);padding-bottom:4px}
+@media(max-width:700px){.topbar{padding:28px 28px 0}.hero{padding:95px 26px 75px}h1{letter-spacing:10px}.subtitle{font-size:12px;letter-spacing:3px}.hero-note{font-size:13px}.section{padding:0 28px 80px}.cards{grid-template-columns:repeat(2,1fr);gap:11px}.card{min-height:205px;padding:25px 13px}.card h3{font-size:16px;letter-spacing:3px}.card p{font-size:11px}}
+@media(max-width:360px){.cards{grid-template-columns:1fr}.card{min-height:175px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">一页光阴 · 一寸欢喜</div>
+  <a class="back" href="../">← 回到「观 · 月下桃花」</a>
+</header>
+<main>
+  <section class="hero">
+    <div class="sun-mark" aria-hidden="true"></div>
+    <div class="eyebrow">MORNING · MEMORIES · WORDS</div>
+    <h1>朝花夕拾</h1>
+    <p class="subtitle">拾一缕晨光，藏几段寻常</p>
+    <div class="rule"></div>
+    <p class="hero-note">日子缓缓向前，心事轻轻安放。<br>这里留一方清静的小院，<br>等诗句、旧时光与生活的感悟，慢慢长出来。</p>
+  </section>
+  <section class="section">
+    <div class="section-head">
+      <small>THE GARDEN OF DAYS</small>
+      <h2>庭院拾光</h2>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="num">01 / WORDS</div><div class="symbol">❀</div><h3>诗词清欢</h3><p>收藏读过的诗，<br>也写心头偶然的句子。</p></article>
+      <article class="card"><div class="num">02 / MEMORY</div><div class="symbol">☼</div><h3>旧时光</h3><p>让值得记得的日子，<br>在岁月里有处可寻。</p></article>
+      <article class="card"><div class="num">03 / MOMENTS</div><div class="symbol">⌁</div><h3>光影留痕</h3><p>一草一木，一餐一景，<br>都是生活温柔的注脚。</p></article>
+      <article class="card"><div class="num">04 / THOUGHTS</div><div class="symbol">月</div><h3>心上札记</h3><p>写给自己，也写给时间，<br>记下慢慢懂得的道理。</p></article>
+    </div>
+  </section>
+  <div class="note">此处暂作一方留白。<br>不急着填满，等有值得珍藏的故事，再一页一页写下。</div>
+</main>
+<footer>朝花夕拾 · 慢慢收藏，慢慢生长<br><a href="../">循着月色，回到桃花树下</a></footer>
+</body>
+</html>
