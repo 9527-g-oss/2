@@ -336,99 +336,81 @@ body {
     </g>
   </defs>
 
-  <!-- 主树干：深浅交叠，形成自然的老树质感 -->
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-35 820 C25 765 52 708 78 655 C108 594 125 538 164 465
-             C191 414 231 384 250 329"
-          stroke="#756657" stroke-width="20"/>
-    <path d="M-28 815 C30 759 55 710 83 654 C112 590 134 535 169 467"
-          stroke="#9b8976" stroke-width="5" opacity=".55"/>
+ 
+<!-- 主树干：曲线自然衔接，枝干有苍劲的走势 -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
 
-    <path d="M55 820 C92 760 130 718 151 657 C170 605 205 556 259 520"
-          stroke="#796a5c" stroke-width="13"/>
-    <path d="M78 687 C35 645 13 592 -2 536 C-12 493 -34 462 -63 434"
-          stroke="#827362" stroke-width="9"/>
-    <path d="M110 621 C165 597 198 552 220 498 C239 452 281 419 326 387"
-          stroke="#77695b" stroke-width="11"/>
-    <path d="M155 466 C117 423 93 380 101 335 C108 299 95 267 75 235"
-          stroke="#827363" stroke-width="7"/>
-    <path d="M160 462 C209 424 239 378 250 329 C261 285 303 255 350 230"
-          stroke="#756758" stroke-width="9"/>
-    <path d="M258 520 C310 531 355 515 390 480 C423 448 464 442 505 443"
-          stroke="#806f60" stroke-width="7"/>
-    <path d="M325 390 C363 365 380 320 376 279 C373 243 396 211 424 190"
-          stroke="#806f60" stroke-width="6"/>
-    <path d="M350 230 C405 220 444 188 468 148"
-          stroke="#806f60" stroke-width="5"/>
-    <path d="M440 321 C485 294 511 258 518 215"
-          stroke="#806f60" stroke-width="4"/>
-    <path d="M505 443 C548 422 576 389 588 350"
-          stroke="#806f60" stroke-width="4"/>
+  <!-- 主干 -->
+  <path d="M-25 820
+           C35 760 65 704 94 648
+           C125 588 145 526 180 470
+           C204 432 232 407 260 382"
+        stroke="#756657" stroke-width="19"/>
+
+  <!-- 主干的柔和明暗 -->
+  <path d="M-20 814
+           C39 754 72 699 100 644
+           C130 583 151 524 185 470"
+        stroke="#a0907e" stroke-width="4" opacity=".45"/>
+
+  <!-- 左侧回旋枝 -->
+  <path d="M105 632
+           C70 603 49 561 40 516
+           C32 476 12 446 -20 420"
+        stroke="#796a5c" stroke-width="9"/>
+
+  <path d="M180 470
+           C151 441 137 404 139 369
+           C142 327 121 290 93 262
+           C72 241 66 207 75 177"
+        stroke="#806f60" stroke-width="7"/>
+
+  <!-- 向上舒展的左枝 -->
+  <path d="M180 470
+           C218 437 246 394 263 346
+           C280 298 280 255 269 220
+           C262 194 267 166 285 140"
+        stroke="#756657" stroke-width="9"/>
+
+  <!-- 中间向上生长的枝干 -->
+  <path d="M155 520
+           C207 493 241 457 273 416
+           C305 374 326 328 330 283
+           C333 244 350 210 385 181"
+        stroke="#796a5c" stroke-width="9"/>
+
+  <!-- 向右延伸的主枝 -->
+  <path d="M260 382
+           C303 379 338 351 371 321
+           C405 290 439 271 472 267
+           C499 264 518 248 531 220"
+        stroke="#806f60" stroke-width="7"/>
+
+  <!-- 右侧舒展的弯枝 -->
+  <path d="M180 470
+           C237 456 277 429 313 399
+           C355 364 395 349 437 354
+           C472 357 500 345 523 320"
+        stroke="#776858" stroke-width="6"/>
+
+  <!-- 细枝 -->
+  <g stroke="#897a69" stroke-width="2.4">
+    <path d="M75 177 C59 151 59 126 69 102"/>
+    <path d="M93 262 C119 234 126 207 116 181"/>
+    <path d="M139 369 C113 344 103 317 109 291"/>
+    <path d="M285 140 C302 116 305 91 296 68"/>
+    <path d="M269 220 C244 193 238 167 248 142"/>
+    <path d="M330 283 C307 252 309 224 326 198"/>
+    <path d="M385 181 C407 158 415 132 407 108"/>
+    <path d="M472 267 C489 241 493 216 486 191"/>
+    <path d="M531 220 C552 196 559 171 551 147"/>
+    <path d="M523 320 C549 299 563 275 561 251"/>
+    <path d="M437 354 C454 333 459 310 451 290"/>
+    <path d="M313 399 C295 373 294 350 306 327"/>
+    <path d="M273 416 C253 391 250 366 260 345"/>
+    <path d="M105 632 C134 608 145 581 141 554"/>
   </g>
-
-  <!-- 细枝：自然分叉，不做对称排列 -->
-  <g fill="none" stroke="#897a69" stroke-width="2.4" stroke-linecap="round">
-    <path d="M75 235 C55 205 55 177 68 151"/>
-    <path d="M100 335 C132 300 143 268 135 235"/>
-    <path d="M17 238 C-5 210 -7 181 0 157"/>
-    <path d="M244 205 C268 175 272 146 263 119"/>
-    <path d="M350 230 C354 195 372 166 399 150"/>
-    <path d="M424 190 C455 174 476 148 480 119"/>
-    <path d="M518 215 C545 190 551 163 546 138"/>
-    <path d="M588 350 C614 322 624 292 620 264"/>
-    <path d="M505 443 C545 451 575 442 598 420"/>
-    <path d="M440 321 C468 298 483 270 480 242"/>
-    <path d="M335 393 C322 360 326 333 343 308"/>
-    <path d="M155 458 C126 432 116 402 120 374"/>
-    <path d="M220 498 C190 470 180 442 187 412"/>
-    <path d="M390 480 C410 450 415 425 407 402"/>
-    <path d="M259 520 C280 490 282 466 273 444"/>
-    <path d="M164 465 C145 445 137 422 141 399"/>
-  </g>
-
-  <!-- 桃花：枝头成簇，枝间留白 -->
-  <g class="blossom">
-    <use href="#peach-flower" transform="translate(68 151) scale(1.05)"/>
-    <use href="#peach-flower" transform="translate(42 171) scale(.72)"/>
-    <use href="#peach-flower" transform="translate(91 177) scale(.78)"/>
-
-    <use href="#peach-flower" transform="translate(135 235) scale(.9)"/>
-    <use href="#peach-flower" transform="translate(111 254) scale(.68)"/>
-    <use href="#peach-flower" transform="translate(155 250) scale(.8)"/>
-
-    <use href="#peach-flower" transform="translate(0 157) scale(.85)"/>
-    <use href="#peach-flower" transform="translate(263 119) scale(1.05)"/>
-    <use href="#peach-flower" transform="translate(240 139) scale(.75)"/>
-    <use href="#peach-flower" transform="translate(286 143) scale(.8)"/>
-
-    <use href="#peach-flower" transform="translate(399 150) scale(.95)"/>
-    <use href="#peach-flower" transform="translate(375 169) scale(.72)"/>
-    <use href="#peach-flower" transform="translate(424 170) scale(.8)"/>
-
-    <use href="#peach-flower" transform="translate(480 119) scale(1.05)"/>
-    <use href="#peach-flower" transform="translate(458 137) scale(.75)"/>
-    <use href="#peach-flower" transform="translate(503 145) scale(.8)"/>
-
-    <use href="#peach-flower" transform="translate(546 138) scale(.9)"/>
-    <use href="#peach-flower" transform="translate(527 158) scale(.7)"/>
-    <use href="#peach-flower" transform="translate(568 166) scale(.75)"/>
-
-    <use href="#peach-flower" transform="translate(620 264) scale(.95)"/>
-    <use href="#peach-flower" transform="translate(596 282) scale(.75)"/>
-    <use href="#peach-flower" transform="translate(598 420) scale(.9)"/>
-    <use href="#peach-flower" transform="translate(574 438) scale(.7)"/>
-
-    <use href="#peach-flower" transform="translate(480 242) scale(.9)"/>
-    <use href="#peach-flower" transform="translate(457 260) scale(.7)"/>
-    <use href="#peach-flower" transform="translate(343 308) scale(.85)"/>
-    <use href="#peach-flower" transform="translate(120 374) scale(.8)"/>
-
-    <use href="#peach-flower" transform="translate(190 552) scale(.75)"/>
-    <use href="#peach-flower" transform="translate(225 497) scale(.85)"/>
-    <use href="#peach-flower" transform="translate(326 386) scale(.75)"/>
-    <use href="#peach-flower" transform="translate(440 321) scale(.8)"/>
-  </g>
-</svg>
+</g>
 
 
 <!-- 文字 -->
