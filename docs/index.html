@@ -147,8 +147,8 @@ body {
     top: 39%;
     left: 8%;
     width: min(250px, 34vw);
-    z-index: 2;
-    color: rgba(225,222,211,.78);
+    z-index: 4;
+    color: rgba(235,231,220,.88);
     text-align: left;
     pointer-events: none;
     text-shadow: 0 1px 12px rgba(8,18,27,.35);
@@ -321,9 +321,10 @@ body {
     }
 
     .daily-poem {
-        top: 34%;
+        top: 31%;
         left: 7%;
-        width: 48vw;
+        width: 52vw;
+        z-index: 4;
     }
 
     .daily-poem .poem-label {
@@ -373,6 +374,12 @@ body {
 }
 
 @media (max-width: 380px) {
+    .daily-poem {
+        top: 29%;
+        left: 6%;
+        width: 54vw;
+    }
+
     .tree {
         width: 124vw;
         height: 70svh;
@@ -458,8 +465,9 @@ body {
 <!-- 今日一诗 -->
 <section class="daily-poem" id="dailyPoem" aria-live="polite">
     <div class="poem-label">— 今日一诗 —</div>
-    <div class="poem-lines" id="poemLines"></div>
-    <div class="poem-source" id="poemSource"></div>
+    <div class="poem-lines" id="poemLines">月落花犹在，
+风轻梦未醒。</div>
+    <div class="poem-source" id="poemSource">原创 · 月下小笺</div>
 </section>
 
 <!-- 左侧水墨桃树素材 -->
