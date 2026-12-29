@@ -429,10 +429,31 @@ body {
         animation-iteration-count: 1 !important;
     }
 }
+
+/* 通往另一座小院：朝花夕拾 */
+.garden-link {
+    position: fixed;
+    top: 28px;
+    left: 32px;
+    z-index: 7;
+    color: rgba(226,218,201,.72);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-decoration: none;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(226,218,201,.32);
+    transition: color .25s, border-color .25s;
+}
+.garden-link:hover { color: #f0d5c6; border-color: #f0d5c6; }
+@media (max-width: 600px) {
+    .garden-link { top: 18px; left: 18px; font-size: 10px; letter-spacing: 2px; }
+}
+
 </style>
 </head>
 
 <body>
+<a class="garden-link" href="zhaohua/">朝花夕拾 ↗</a>
 
 <!-- 水墨远山 -->
 <svg class="mountains" viewBox="0 0 1200 800"
