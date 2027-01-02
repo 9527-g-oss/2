@@ -49,15 +49,14 @@ footer{text-align:center;padding:0 20px 45px;color:#9a8e7e;font-size:11px;letter
 <main id="albums"></main>
 <footer>一程山水 · 一段回忆</footer>
 <div id="viewer" onclick="closeViewer()"><button aria-label="关闭">×</button><img alt="照片放大预览"></div>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script>
 const albums=[
- {name:"军事博物馆",en:"MILITARY MUSEUM",note:"走近历史，记住来时的路。",start:1,count:50},
- {name:"大前门",en:"DASHILAR",note:"老街旧影，京城烟火。",start:51,count:3},
- {name:"天安门",en:"TIANANMEN",note:"在熟悉的地标前，留下那天的笑容。",start:54,count:16},
- {name:"故宫",en:"THE FORBIDDEN CITY",note:"红墙金瓦之间，遇见岁月的回声。",start:70,count:19},
- {name:"火车站",en:"RAILWAY STATION",note:"出发与抵达，都是旅途的一部分。",start:89,count:3},
- {name:"颐和园",en:"THE SUMMER PALACE",note:"湖光山色，把时光放慢。",start:92,count:53}
+ {name:"军事博物馆",en:"MILITARY MUSEUM",note:"走近历史，记住来时的路。",folder:"军事博物馆",start:1,count:50},
+ {name:"大前门",en:"DASHILAR",note:"老街旧影，京城烟火。",folder:"颐和园/大前门",start:51,count:3},
+ {name:"天安门",en:"TIANANMEN",note:"在熟悉的地标前，留下那天的笑容。",folder:"天安门",start:54,count:16},
+ {name:"故宫",en:"THE FORBIDDEN CITY",note:"红墙金瓦之间，遇见岁月的回声。",folder:"故宫",start:70,count:19},
+ {name:"火车站",en:"RAILWAY STATION",note:"出发与抵达，都是旅途的一部分。",folder:"火车站",start:89,count:3},
+ {name:"颐和园",en:"THE SUMMER PALACE",note:"湖光山色，把时光放慢。",folder:"颐和园",start:92,count:53}
 ];
 const root=document.getElementById("albums");
 const sections={};
@@ -68,25 +67,18 @@ albums.forEach(album=>{
  const grid=document.createElement("div");grid.className="grid";
  section.append(head,grid);root.appendChild(section);sections[album.name]=grid;
 });
-async function loadPhotos(){
- try{
-  const response=await fetch("beijing-photos.zip");
-  if(!response.ok) throw new Error("照片包尚未上传");
-  const zip=await JSZip.loadAsync(await response.arrayBuffer());
-  for(const album of albums){
-   const grid=sections[album.name];
-   for(let i=album.start;i<album.start+album.count;i++){
-    const path="images/beijing/"+album.name+"/"+String(i).padStart(3,"0")+".webp";
-    const file=zip.file(path);if(!file) continue;
-    const blob=await file.async("blob");const src=URL.createObjectURL(blob);
-    const img=document.createElement("img");img.className="photo";img.loading="lazy";
-    img.src=src;img.alt=album.name+" · 北京旅行照片 "+i;
-    img.onclick=()=>openViewer(src);grid.appendChild(img);
-   }
+function loadPhotos(){
+ albums.forEach(album=>{
+  const grid=sections[album.name];
+  for(let i=album.start;i<album.start+album.count;i++){
+   const src=album.folder+"/"+String(i).padStart(3,"0")+".webp";
+   const img=document.createElement("img");img.className="photo";img.loading="lazy";
+   img.src=src;img.alt=album.name+" · 北京旅行照片 "+i;
+   img.onclick=()=>openViewer(src);
+   img.onerror=()=>img.remove();
+   grid.appendChild(img);
   }
- }catch(error){
-  root.innerHTML='<div class="empty">照片相册页面已经搭好，正在等待照片包放入。<br>图片就位后，这里会自动呈现完整的北京记忆。</div>';
- }
+ });
 }
 function openViewer(src){const v=document.getElementById("viewer");v.querySelector("img").src=src;v.classList.add("show")}
 function closeViewer(){document.getElementById("viewer").classList.remove("show")}
