@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee8dc">
+<title>京华记忆 · 朝花夕拾</title>
+<style>
+:root{--ink:#514b42;--muted:#8d8375;--paper:#f2ede3;--rose:#b77f78;--line:rgba(120,103,82,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong",serif;background:radial-gradient(ellipse at 78% 12%,rgba(255,255,255,.8),transparent 34%),linear-gradient(145deg,#eee8dc,#e8dfd1 58%,#f4eee4);min-height:100vh}
+header{max-width:1100px;margin:auto;padding:30px 28px;display:flex;justify-content:space-between;gap:18px;align-items:center}
+a{color:inherit;text-decoration:none}
+.back{font-size:12px;letter-spacing:2px;color:#887d6e;border-bottom:1px solid #b9aa96;padding-bottom:5px}
+.brand{font-size:12px;letter-spacing:4px;color:#827665}
+.hero{text-align:center;padding:70px 24px 55px}
+.eyebrow{font-size:10px;letter-spacing:6px;color:#a58b73}
+h1{font-size:clamp(36px,7vw,64px);font-weight:400;letter-spacing:10px;margin:18px 0}
+.lead{font-size:13px;line-height:2.2;letter-spacing:2px;color:#887d70}
+.rule{width:46px;height:1px;background:#bba58a;margin:26px auto}
+main{max-width:1100px;margin:auto;padding:0 28px 80px}
+.place{margin:0 0 58px}
+.place-head{text-align:center;margin-bottom:22px}
+.place-head small{font-size:10px;letter-spacing:4px;color:#a18c75}
+.place-head h2{font-size:23px;font-weight:400;letter-spacing:6px;margin-top:9px}
+.place-head p{font-size:12px;color:#978b7c;margin-top:8px;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e5ddcf;border:1px solid rgba(120,103,82,.14);cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+.photo:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(80,65,45,.12)}
+.empty{padding:22px;text-align:center;color:#8d8375;background:rgba(255,252,246,.5);border:1px dashed #c9bba8;font-size:12px;line-height:2}
+footer{text-align:center;padding:0 20px 45px;color:#9a8e7e;font-size:11px;letter-spacing:3px}
+#viewer{display:none;position:fixed;inset:0;background:rgba(25,25,24,.92);z-index:10;align-items:center;justify-content:center;padding:22px}
+#viewer.show{display:flex}
+#viewer img{max-width:94vw;max-height:88vh;object-fit:contain}
+#viewer button{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer}
+@media(max-width:700px){header{padding:24px 22px}.hero{padding:52px 20px 42px}main{padding:0 16px 60px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo{aspect-ratio:1/1}.place{margin-bottom:42px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="brand">朝花夕拾 · 旧日行旅</div><a class="back" href="./">← 回到小院</a></header>
+<section class="hero">
+<div class="eyebrow">A JOURNEY TO BEIJING</div>
+<h1>京华记忆</h1>
+<p class="lead">那年走过北京，<br>把一路风景，轻轻收进岁月。</p>
+<div class="rule"></div>
+</section>
+<main id="albums"></main>
+<footer>一程山水 · 一段回忆</footer>
+<div id="viewer" onclick="closeViewer()"><button aria-label="关闭">×</button><img alt="照片放大预览"></div>
+<script>
+const albums=[
+ {name:"军事博物馆",en:"MILITARY MUSEUM",note:"走近历史，记住来时的路。",start:1,count:50},
+ {name:"大前门",en:"DASHILAR",note:"老街旧影，京城烟火。",start:51,count:3},
+ {name:"天安门",en:"TIANANMEN",note:"在熟悉的地标前，留下那天的笑容。",start:54,count:16},
+ {name:"故宫",en:"THE FORBIDDEN CITY",note:"红墙金瓦之间，遇见岁月的回声。",start:70,count:19},
+ {name:"火车站",en:"RAILWAY STATION",note:"出发与抵达，都是旅途的一部分。",start:89,count:3},
+ {name:"颐和园",en:"THE SUMMER PALACE",note:"湖光山色，把时光放慢。",start:92,count:53}
+];
+const root=document.getElementById("albums");
+albums.forEach(album=>{
+ const section=document.createElement("section");section.className="place";
+ const head=document.createElement("div");head.className="place-head";
+ head.innerHTML='<small>'+album.en+'</small><h2>'+album.name+'</h2><p>'+album.note+'</p>';
+ const grid=document.createElement("div");grid.className="grid";
+ for(let i=album.start;i<album.start+album.count;i++){
+  const img=document.createElement("img");img.className="photo";img.loading="lazy";
+  img.src="images/beijing/"+album.name+"/"+String(i).padStart(3,"0")+".webp";
+  img.alt=album.name+" · 北京旅行照片 "+i;img.onclick=()=>openViewer(img.src);grid.appendChild(img);
+ }
+ section.append(head,grid);root.appendChild(section);
+});
+function openViewer(src){const v=document.getElementById("viewer");v.querySelector("img").src=src;v.classList.add("show")}
+function closeViewer(){document.getElementById("viewer").classList.remove("show")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeViewer()});
+</script>
+</body>
+</html>
